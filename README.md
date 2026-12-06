@@ -75,7 +75,7 @@ python scraper.py
 
 `scraper.py` downloads the latest OECD files into `source/` and rebuilds all the CSV files in `data/`. The sheet and columns of each list are set in `excel_crs_mappings.json`. If the OECD changes the layout of its spreadsheet, the mappings must be changed to match.
 
-A GitHub Action (`.github/workflows/scrape.yml`) runs `scraper.py` every day at 02:00 UTC, and on every push. On `main`, when the result differs, it opens or updates a pull request called "Automated update". Nothing reaches `main` until that pull request is merged.
+A GitHub Action (`.github/workflows/scrape.yml`) runs `scraper.py` every Monday at 02:00 UTC. When the result differs and passes the data gate, it commits straight to `main`. The data is updated about once a year, when the OECD changes the code lists; the OECD file was last modified on 7 May 2026 and the data matched it on 6 December 2026.
 
 ## License
 

@@ -38,7 +38,7 @@
     {
       "name": "dac-members",
       "title": "DAC members",
-      "description": "List of donor codes and names for DAC members. Currency codes for a donor\u2019s currency refer to the donor code in question (e.g. Australian dollars use donor code 801 for Australia. Note: the currency code for the Euro uses the donor code for EU Institutions, i.e. 918).",
+      "description": "List of donor codes and names for DAC members. Currency codes for a donor’s currency refer to the donor code in question (e.g. Australian dollars use donor code 801 for Australia. Note: the currency code for the Euro uses the donor code for EU Institutions, i.e. 918).",
       "schema": {
         "fields": [
           {
@@ -602,5 +602,11 @@
   "collection": "reference-data",
   "has_solutions": [
     "global-country-region-reference-data"
-  ]
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/scrape.yml"
+  },
+  "status": "monitored"
 }

@@ -1,12 +1,11 @@
 name: Run scraper
 on:
-  push:
+  workflow_dispatch:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '0 2 * * 1'  # weekly; OECD changes the code lists about once a year
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   scrape:
@@ -33,16 +32,15 @@ jobs:
     - name: Run scraper
       run: |
         python scraper.py
-    - name: Create Pull Request
-      if: github.ref == 'refs/heads/main'
-      uses: peter-evans/create-pull-request@v6
-      with:
-        token: ${{ secrets.GITHUB_TOKEN }}
-        commit-message: Automated update
-        committer: CodeforIATI bot <57559326+codeforIATIbot@users.noreply.github.com>
-        author: CodeforIATI bot <57559326+codeforIATIbot@users.noreply.github.com>
-        branch: update
-        delete-branch: true
-        title: Automated update
-        body: This update was sent from [this GitHub Action build](https://github.com/datasets/dac-and-crs-code-lists/actions/runs/${{ github.run_id }}).
-        reviewers: markbrough,andylolz
+    - uses: datasets/datapressr/.github/actions/data-gate@main
+    - name: Commit and push changes
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add data source datapackage.json
+        if git diff --cached --quiet; then
+          echo "No changes to commit"
+        else
+          git commit -m "Automated update"
+          git push origin main
+        fi
