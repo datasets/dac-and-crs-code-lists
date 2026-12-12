@@ -646,37 +646,16 @@
             ]
           }
         ],
-        "layer": [
-          {
-            "mark": {
-              "type": "bar",
-              "color": "#111827"
-            }
-          },
-          {
-            "mark": {
-              "type": "text",
-              "align": "left",
-              "dx": 4,
-              "fontSize": 11,
-              "color": "#555"
-            },
-            "encoding": {
-              "text": {
-                "field": "recipients",
-                "type": "quantitative"
-              }
-            }
-          }
-        ],
         "encoding": {
           "y": {
             "field": "Income group",
             "type": "nominal",
-            "sort": {
-              "field": "order",
-              "order": "ascending"
-            },
+            "sort": [
+              "Least developed countries",
+              "Other low-income",
+              "Lower-middle-income",
+              "Upper-middle-income"
+            ],
             "axis": {
               "title": null
             }
@@ -702,6 +681,10 @@
               "title": "Recipients"
             }
           ]
+        },
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
         }
       }
     }
