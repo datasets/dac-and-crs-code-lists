@@ -1,7 +1,7 @@
 {
   "name": "dac-and-crs-code-lists",
-  "title": "DAC and CRS code lists",
-  "description": "The DAC Secretariat maintains various code lists which are used by donors to report on their aid flows to the DAC databases. In addition, these codes are used to classify information in the DAC databases.",
+  "title": "Aid reporting codes (OECD DAC and CRS code lists)",
+  "description": "The OECD's aid code list names about 140 recipient countries and territories, 44 of them among the world's least developed. The codes donors use to report aid to the OECD: donors and their 900 agencies, recipients, sectors, channels, and types of aid and finance, in English and French.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -608,5 +608,102 @@
     "refresh": "annual",
     "workflow": ".github/workflows/scrape.yml"
   },
-  "status": "monitored"
+  "status": "monitored",
+  "views": [
+    {
+      "name": "recipients-by-income",
+      "title": "44 of the 141 countries that can receive aid are among the least developed",
+      "description": "Recipient countries and territories in the OECD aid code list, by income group. Regional and unallocated codes are left out.",
+      "resources": [
+        "recipients"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 220,
+        "transform": [
+          {
+            "filter": "datum.income_group == 'LDCs' || datum.income_group == 'Other LICs' || datum.income_group == 'LMICs' || datum.income_group == 'UMICs'"
+          },
+          {
+            "calculate": "{'LDCs':'Least developed countries','Other LICs':'Other low-income','LMICs':'Lower-middle-income','UMICs':'Upper-middle-income'}[datum.income_group]",
+            "as": "Income group"
+          },
+          {
+            "calculate": "{'LDCs':1,'Other LICs':2,'LMICs':3,'UMICs':4}[datum.income_group]",
+            "as": "order"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "recipients"
+              }
+            ],
+            "groupby": [
+              "Income group",
+              "order"
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "#555"
+            },
+            "encoding": {
+              "text": {
+                "field": "recipients",
+                "type": "quantitative"
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "Income group",
+            "type": "nominal",
+            "sort": {
+              "field": "order",
+              "order": "ascending"
+            },
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "recipients",
+            "type": "quantitative",
+            "axis": {
+              "title": "Recipient countries and territories",
+              "format": "d",
+              "tickCount": 5
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Income group",
+              "type": "nominal",
+              "title": "Income group"
+            },
+            {
+              "field": "recipients",
+              "type": "quantitative",
+              "title": "Recipients"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

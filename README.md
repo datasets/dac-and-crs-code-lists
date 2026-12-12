@@ -2,7 +2,7 @@
 
 # DAC and CRS code lists
 
-The DAC Secretariat of the OECD maintains various code lists which are used by donors to report on their aid flows to the DAC databases. In addition, these codes are used to classify information in the DAC databases. This repository republishes the lists as CSV files, in a machine-readable format.
+The OECD's aid code list names about 140 recipient countries and territories, 44 of them among the world's least developed. The codes donors use to report aid to the OECD: donors and their 900 agencies, recipients, sectors, channels, and types of aid and finance, in English and French. The DAC Secretariat of the OECD maintains the lists; this repository republishes them as CSV files.
 
 Column definitions and types are in `datapackage.json`.
 
